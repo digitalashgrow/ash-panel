@@ -1,0 +1,16 @@
+<h2>Ash Panel</h2>
+<input id="cmd" placeholder="command">
+<button onclick="run()">Run</button>
+<pre id="out"></pre>
+
+<script>
+async function run(){
+ const cmd=document.getElementById("cmd").value
+ const r=await fetch("http://localhost:3001/run",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({cmd})
+ })
+ document.getElementById("out").innerText=await r.text()
+}
+</script>
