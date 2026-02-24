@@ -1,15 +1,12 @@
-#!/bin/bash
-echo "Installing Ash Panel"
+TMP_DIR="/opt/ash-panel"
 
-sudo apt update
-sudo apt install nodejs npm git -y
+echo "Downloading Ash Panel..."
 
-if [ ! -d "/opt/ash-panel" ]; then
- sudo git clone https://github.com/YOUR-USERNAME/ash-panel.git /opt/ash-panel
-fi
+sudo mkdir -p $TMP_DIR
+cd /opt
 
-cd /opt/ash-panel/backend
-npm install
-nohup node server.js > /dev/null 2>&1 &
+sudo curl -L https://github.com/digitalashgrow/ash-panel/archive/refs/heads/main.zip -o ash-panel.zip
 
-echo "Ash Panel installed"
+sudo apt install unzip -y
+sudo unzip ash-panel.zip
+sudo mv ash-panel-main/* ash-panel/
